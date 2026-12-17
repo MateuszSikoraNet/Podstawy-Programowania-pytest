@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# uv virtual environment
+.venv/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# pytest
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/

@@ -1,0 +1,31 @@
+[project]
+name = "podstawy-programowania-pytest"
+version = "1.0.0"
+requires-python = ">=3.12, <3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.uv]
+# This is not a library to publish, only a project whose dependencies uv manages.
+package = false
+
+[tool.pytest.ini_options]
+# Lets the tests do "from quadratic_function import QuadraticFunction".
+pythonpath = ["src"]
+testpaths = ["tests"]
+# Every pytest run measures coverage of the code in src.
+addopts = "--cov=src --cov-report=term-missing"
+
+[tool.coverage.run]
+# Branch coverage: every "if" must be tested both when it is true and when it is false.
+branch = true
+
+[tool.coverage.report]
+# Anything below 100% makes pytest fail.
+fail_under = 100
+show_missing = true

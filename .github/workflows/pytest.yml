@@ -1,0 +1,30 @@
+name: pytest + coverage
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Install uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies from uv.lock
+        run: uv sync --locked
+
+      # The flags repeat the settings from pyproject.toml on purpose: CI requires
+      # 100% line and branch coverage even if those settings get changed.
+      - name: Run tests and require 100% coverage
+        run: uv run pytest -v --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=100
